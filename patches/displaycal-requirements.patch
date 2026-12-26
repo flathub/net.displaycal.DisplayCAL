@@ -1,8 +1,8 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index b715414..2421e8d 100644
+index bad4834..30b66ef 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -11,10 +11,10 @@ DisplayCAL 3.10.0 is the first release that ships a second user interface built
+@@ -73,10 +73,10 @@ DisplayCAL 3.10.0 is the first release that ships a second user interface built
  ### ✨ Highlights
  
  - **New Qt user interface (opt-in).** Every main window, tool and dialog has a Qt (PySide6) counterpart: the main window, measurement and adjustment windows, profile info viewer, curve viewer, 3D LUT maker, testchart editor, synthetic ICC creator, visual whitepoint editor, measurement reports, untethered measurement, display uniformity, the scripting client and the profile loader tray icon. ([#836](https://github.com/eoyilmaz/displaycal-py3/pull/836) and follow-ups by @eoyilmaz)
@@ -18,18 +18,24 @@ index b715414..2421e8d 100644
  - **The DEB and RPM packages install offline.** All Python dependencies are bundled as wheels, so installing no longer downloads or compiles anything. ([#1012](https://github.com/eoyilmaz/displaycal-py3/pull/1012) by @eoyilmaz)
  - **The RPM package installs on openSUSE Tumbleweed and Leap 16.** It depends on library sonames instead of Fedora's package names, so the same RPM works on Fedora and openSUSE. ([#1022](https://github.com/eoyilmaz/displaycal-py3/issues/1022) by @eoyilmaz)
 diff --git a/requirements.txt b/requirements.txt
-index 87586d8..e4ce140 100644
+index d84defe..e4ce140 100644
 --- a/requirements.txt
 +++ b/requirements.txt
-@@ -10,14 +10,8 @@ protobuf
+@@ -10,20 +10,8 @@ protobuf
  psutil
  PyChromecast
  pyglet >= 2.1.6
 -pyqtgraph >= 0.13
+-# DisplayCAL and pyqtgraph only use Qt modules that are in PySide6-Essentials, the
+-# full PySide6 would also install the Addons, WebEngine and PDF wheels, which are
+-# about 450 MB when unpacked.
 -# PySide6 6.12.0 aborts the interpreter on Python 3.11 with
 -# "none_dealloc: deallocating None".
--PySide6 >= 6.7, != 6.12.0; python_version == "3.11"
--PySide6 >= 6.7; python_version >= "3.12"
+-PySide6-Essentials >= 6.7, != 6.12.0; python_version == "3.11"
+-PySide6-Essentials >= 6.7; python_version >= "3.12"
+-# PySide6 6.12 needs macOS 14.4 and many Intel Macs can't be updated past
+-# macOS 13. All arm64 Macs can be updated, so they are not limited.
+-PySide6-Essentials < 6.12; sys_platform == "darwin" and platform_machine == "x86_64"
  pywin32; sys_platform == "win32"
  PyYAML
 -qtpy >= 2.4
